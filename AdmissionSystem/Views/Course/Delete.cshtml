@@ -1,0 +1,17 @@
+﻿@model AdmissionSystem.Models.Course
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>Delete Course</h2>
+
+<p>Are you sure you want to delete the course: <strong>@Model.CourseName</strong>?</p>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="CourseId" />
+    <button type="submit" class="btn btn-danger">Delete Course</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+

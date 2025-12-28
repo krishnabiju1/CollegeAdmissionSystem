@@ -1,0 +1,15 @@
+﻿<h2>Apply Admission</h2>
+
+<form method="post">
+    <input type="hidden" name="StudentId" value="@ViewBag.StudentId" />
+
+    <select name="CourseId" class="form-control">
+        @foreach (var c in ViewBag.Courses)
+        {
+            <option value="@c.CourseId">@c.CourseName</option>
+        }
+    </select>
+
+    <button type="submit" class="btn btn-success">Apply</button>
+</form>
+

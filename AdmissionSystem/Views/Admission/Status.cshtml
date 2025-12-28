@@ -1,0 +1,14 @@
+﻿@model IEnumerable<AdmissionSystem.Models.Admission>
+
+<h2>Admission Status</h2>
+<table class="table">
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.StudentId</td>
+            <td>@a.CourseId</td>
+            <td>@a.Status</td>
+        </tr>
+    }
+</table>
+

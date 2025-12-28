@@ -1,0 +1,16 @@
+﻿@model AdmissionSystem.Models.Course
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>Edit Course</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="CourseId" />
+    <input asp-for="CourseName" placeholder="Course Name" class="form-control mb-2" />
+    <input asp-for="Duration" placeholder="Duration" class="form-control mb-2" />
+    <input asp-for="Fees" placeholder="Fees" class="form-control mb-2" type="number" step="0.01" />
+    <button type="submit" class="btn btn-primary">Update Course</button>
+</form>
+

@@ -1,0 +1,47 @@
+﻿@model IEnumerable<AdmissionSystem.Models.Admission>
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>Manage Admissions</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Admission ID</th>
+            <th>Student ID</th>
+            <th>Course ID</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.AdmissionId</td>
+                <td>@a.StudentId</td>
+                <td>@a.CourseId</td>
+                <td>@a.Status</td>
+                <td>
+                    @if (a.Status == "Pending")
+                    {
+                        <form asp-action="Approve" asp-controller="Admin" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@a.AdmissionId" />
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        </form>
+                        <form asp-action="Reject" asp-controller="Admin" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@a.AdmissionId" />
+                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span>N/A</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,16 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<h2>Admin Login</h2>
+
+<form method="post">
+    <input name="username" placeholder="Username" class="form-control mb-2" />
+    <input name="password" type="password" placeholder="Password" class="form-control mb-2" />
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}

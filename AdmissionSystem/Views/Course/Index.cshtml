@@ -1,0 +1,30 @@
+﻿@model IEnumerable<AdmissionSystem.Models.Course>
+
+@{
+    Layout = "_Layout";
+}
+
+<h2>All Courses</h2>
+<a href="/Course/Create" class="btn btn-success mb-2">Add New Course</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Duration</th>
+        <th>Fees</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.CourseName</td>
+            <td>@c.Duration</td>
+            <td>@c.Fees</td>
+            <td>
+                <a href="/Course/Edit/@c.CourseId" class="btn btn-primary btn-sm">Edit</a>
+                <a href="/Course/Delete/@c.CourseId" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure?');">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
